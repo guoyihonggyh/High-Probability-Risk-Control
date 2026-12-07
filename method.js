@@ -23,12 +23,14 @@ function showOrders() {
     row.querySelectorAll(".order small").forEach((label, index) => {
       label.textContent = exchangeable ? "1/6" : probabilities[index] + "%";
     });
-    row.querySelector(".mass").textContent = exchangeable ? "1/3" : (probabilities[0] + probabilities[1]) + "%";
+    const mass = probabilities[0] + probabilities[1];
+    row.querySelector(".mass").textContent = exchangeable ? "1/3" : mass + "%";
+    row.style.setProperty("--bar", exchangeable ? (100 / 3) + "%" : mass + "%");
   }
   const [a,b] = orders[selectedSample];
   document.querySelector("#mode-description").textContent = exchangeable
-    ? "Every order has probability 1/6. Each sample comes last in two orders."
-    : "The six whole-order probabilities below are illustrative for one candidate policy.";
+    ? "Each order has probability 1/6."
+    : "Illustrative order probabilities for one candidate policy.";
   document.querySelector("#sample-name").textContent = selectedSample + "’s loss weight";
   document.querySelector("#selected-weight").textContent = exchangeable ? "1/6 + 1/6 = 1/3" : a + "% + " + b + "% = " + (a + b) + "%";
   const coefficients = exchangeable ? ["⅓", "⅓", "⅓"] : ["0.20", "0.30", "0.50"];
@@ -46,6 +48,25 @@ for (const button of sampleButtons) {
 }
 for (const button of modeButtons) {
   button.addEventListener("click", () => { selectedMode = button.dataset.mode; showOrders(); });
+}
+
+const filters = document.querySelector(".study-filters");
+const filterButtons = filters.querySelectorAll("[data-filter]");
+const gallery = document.getElementById("study-gallery");
+const studies = gallery.querySelectorAll("[data-study]");
+filters.hidden = false;
+for (const button of filterButtons) {
+  button.setAttribute("aria-controls", gallery.id);
+  button.addEventListener("click", () => {
+    const selection = button.dataset.filter;
+    for (const option of filterButtons) {
+      option.setAttribute("aria-pressed", String(option === button));
+    }
+    gallery.classList.toggle("filtered", selection !== "all");
+    for (const study of studies) {
+      study.hidden = selection !== "all" && study.dataset.study !== selection;
+    }
+  });
 }
 
 const viewer = document.getElementById("figure-viewer");
