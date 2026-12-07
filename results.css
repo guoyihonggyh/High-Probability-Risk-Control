@@ -1,0 +1,29 @@
+.research-results { background: #f4f6f7; }
+.research-results .experiments-intro, .research-results .experiment-copy p { max-width: 58rem; color: #455b70; margin: .65rem 0 0; }
+.research-results .experiment { padding: clamp(1.5rem,3vw,2.4rem) 0; border-top: 1px solid #c9d4dc; }
+.research-results .experiment:last-child { padding-bottom: 0; }
+.research-results .experiment-heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: .4rem 1rem; }
+.research-results .experiment-heading h3 { margin: 0; font: 400 clamp(1.55rem,2.5vw,2.15rem)/1.16 var(--serif,Georgia,serif); letter-spacing: -.035em; color: #142e49; }
+.research-results .experiment-heading > span { color: #526579; font-size: .84rem; white-space: nowrap; }
+.research-results .experiment-copy strong { color: #00685d; }
+.research-results .chart-pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(12px,1.5vw,20px); margin-top:1rem; }
+.research-results .chart-pair figure { margin: 0; min-width: 0; background: #fff; border:1px solid #d7dfe5; border-radius: 6px; overflow: hidden; }
+.research-results .chart-pair a { display:block; padding:clamp(6px, .9vw,14px); cursor:zoom-in; }
+.research-results .chart-pair a:hover { box-shadow: inset 0 0 0 2px #7990a8; }
+.research-results .chart-pair a:focus-visible { outline-offset:-3px; }
+.research-results .chart-pair img { display:block; width:100%; height:auto; }
+.research-results .chart-key { display:flex; flex-wrap:wrap; align-items:center; gap:.3rem 1.2rem; padding:0; margin:1.1rem 0 1.45rem; color:#3e556b; list-style:none; font-size:.82rem; }
+.research-results .chart-key li { display:flex; align-items:center; gap: .35rem; }
+.research-results .chart-key li span { color:#576a7b; }
+.research-results .diagnostic-key { margin:.8rem 0 -.35rem; }
+.research-results .key-mark { display:inline-block; width:.57rem; height:.57rem; flex:none; }
+.research-results .mark-hp { border-radius:50%; background:#006c61; }
+.research-results .mark-e { border: 2px solid #60499b; border-radius:50%; }
+.research-results .mark-crc { background:#bb7017; }
+.research-results .mark-rc { background:#3378a8; clip-path:polygon(50% 0,100% 100%,0 100%); }
+.research-results .mark-cpc { border: 2px solid #a44262; transform:rotate(45deg) scale(.85); }
+.research-results .mark-target { width:1rem; height:0; border-top:2px dashed #48576a; }
+@media(max-width:700px){
+  .research-results .chart-pair{grid-template-columns:1fr; gap:8px;}
+  .research-results .chart-key{column-gap:.9rem;}
+}

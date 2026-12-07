@@ -5,71 +5,138 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#002d72">
   <title>High Probability Risk Control for Online Policy Learning | NeurIPS 2026</title>
-  <meta name="description" content="How can an online learner use its own history to choose a policy that meets a risk target? A NeurIPS 2026 paper by Guo, Prinster, Saria and Liu.">
+  <meta name="description" content="Explore how permutation weights estimate next-round risk under policy feedback, with an interactive example and figures from the NeurIPS 2026 poster.">
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="style.css">
-  <script defer src="method.js"></script>
+  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="results.css?v=2">
+  <script defer src="method.js?v=2"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <header>
-    <div class="wrap nav">
-      <img src="assets/jhu.png" class="school" alt="Johns Hopkins University">
-      <nav aria-label="Page"><a href="#method">Method</a><a href="#results">Results</a></nav>
-    </div>
-  </header>
+  <header><div class="wrap nav">
+    <img src="assets/jhu.png" class="school" alt="Johns Hopkins University" width="665" height="207">
+    <nav aria-label="Page sections"><a href="#example">Example</a><a href="#method">Method</a><a href="#results">Results</a></nav>
+  </div></header>
   <main id="main">
     <section class="hero" aria-labelledby="title">
       <div class="wrap hero-grid">
         <div class="intro">
           <p class="conference">NeurIPS 2026</p>
           <h1 id="title">High Probability Risk Control for Online Policy Learning</h1>
-          <p class="authors">Yihong Guo, Drew Prinster,<br class="authors-break"> Suchi Saria, and Anqi Liu</p>
+          <p class="authors">Yihong Guo, Drew Prinster, Suchi Saria, and Anqi Liu</p>
           <div class="links">
             <a class="action primary" href="https://arxiv.org/abs/2611.13163">Read paper <span aria-hidden="true">↗</span></a>
             <a class="action secondary" href="assets/poster.pdf">Poster PDF <span aria-hidden="true">↗</span></a>
             <a class="code-link" href="https://github.com/guoyihonggyh/High-Probability-Risk-Control">Code <span aria-hidden="true">↗</span></a>
           </div>
         </div>
-        <figure class="demo" aria-labelledby="demo-title">
-          <p class="fig-tag">Three samples · Six possible orders</p>
-          <h2 id="demo-title">Which sample comes last?</h2>
-          <fieldset class="choose">
-            <legend>Choose a sample</legend>
-            <div class="choices"><button type="button" data-sample="A" aria-pressed="false">A</button><button type="button" data-sample="B" aria-pressed="false">B</button><button type="button" data-sample="C" aria-pressed="true">C</button></div>
-          </fieldset>
-          <div class="orders" aria-live="polite" aria-atomic="true">
-            <div class="order-head"><span>Orders ending in <b id="picked">C</b></span><span>Probability</span></div>
-            <div class="order-row"><span class="sequence" id="order1"><i class="tile a">A</i><i class="tile b">B</i><i class="tile c last">C</i></span><b id="prob1">12%</b></div>
-            <div class="order-row"><span class="sequence" id="order2"><i class="tile b">B</i><i class="tile a">A</i><i class="tile c last">C</i></span><b id="prob2">8%</b></div>
-            <div class="order-total"><span>Weight on <b id="loss-label">C’s loss</b></span><strong id="total">20%</strong></div>
-          </div>
-          <figcaption>Illustrative probabilities for one candidate policy.</figcaption>
+        <figure class="hero-figure">
+          <a class="zoom-figure cartoon-link" href="assets/feedback-covariate-shift.webp" aria-label="Enlarge the policy feedback illustration">
+            <img src="assets/feedback-covariate-shift.webp" width="1816" height="866" alt="Logged history updates the policy. The selected policy changes the distribution of the next observation, which feeds back into history.">
+            <span class="enlarge-mark" aria-hidden="true">⤢</span>
+          </a>
+          <figcaption><strong>Feedback covariate shift.</strong> The learner changes the policy using past data, and that policy changes which data it will see next.</figcaption>
         </figure>
       </div>
     </section>
-    <section id="method" class="wrap content">
-      <div class="section-head"><h2>How the method works</h2></div>
-      <p class="lead">Past data shape the next policy. That policy, in turn, changes which data the learner collects. How can we use this feedback history to choose a policy that meets a risk target?</p>
-      <div class="method-grid">
-        <article><h3>Weight each loss by its chance of coming last</h3><p>Consider the history together with a hypothetical next sample. Each possible ordering has a likelihood under the data-collection process. Add up the probabilities of the orders where a given sample comes last. This is its weight because that sample supplies the next-round loss in exactly those orders.</p></article>
-        <article><h3>Approximate the weights with Sinkhorn</h3><p>Enumerating all orders becomes expensive as the history grows. Holding the learned policies fixed, we score each sample under each policy. Sinkhorn rescales this score matrix so that each round and each sample gets one unit of total weight. Its last row approximates the weights for the next round.</p></article>
-        <article><h3>Choose a policy with a shared safety margin</h3><p>A Gaussian multiplier bootstrap estimates how much any candidate’s risk could be underestimated. The same random sample weights are used across candidates in each draw. We add one margin to all estimates and select from policies whose upper confidence bound meets the target.</p></article>
+    <section id="example" class="wrap content example-section">
+      <div class="chapter-intro">
+        <div><p class="section-kicker">Permutation example</p><h2>Which sample comes last?</h2></div>
+        <p>To estimate next-round risk, we need to know how much to count each observed loss. Hold the samples fixed and consider every order they could have appeared in.</p>
       </div>
-      <p class="guarantee"><strong>What the bound guarantees.</strong> Under the paper’s assumptions, with asymptotic probability at least 1 − δ, every policy in the resulting feasible set meets the next-round risk target.</p>
-    </section>
-    <section class="results" id="results">
-      <div class="wrap content">
-        <div class="section-head"><h2>Risk control in practice</h2><a class="source-link" href="https://arxiv.org/pdf/2611.13163">Figure 1 in the paper <span aria-hidden="true">↗</span></a></div>
-        <p class="results-intro">Each curve shows how often the selected policy met the risk limit. The dashed horizontal line marks the desired fraction of successful runs or histories.</p>
-        <div class="plots">
-          <figure><h3>Breast cancer diagnosis</h3><p>Across 16 rounds, an average of <strong>over 90%</strong> of RCL-HP runs met the 4% false-negative risk limit.</p><img width="1500" height="505" loading="lazy" src="assets/breast-cancer-satisfaction.png" alt="Fraction of 500 runs satisfying the risk constraint over 16 policy-learning rounds. The RCL-HP curve stays near or above the 90% target."></figure>
-          <figure><h3>SafetyBench question answering</h3><p>At every evaluated checkpoint, <strong>at least 94.5%</strong> of RCL-HP histories met the 10% error limit on answered questions.</p><img width="1500" height="505" loading="lazy" src="assets/safetybench-satisfaction.png" alt="Fraction of 200 calibration histories satisfying the risk constraint at 11 model checkpoints. RCL-HP remains above the 80% target throughout."></figure>
+      <div class="example-layout">
+        <div class="example-reading">
+          <h3>From conformal prediction to policy risk</h3>
+          <p>A conformal permutation test moves each <strong>observation and its label together</strong>. It compares the score of the last pair in the observed order with the last-pair scores in the other orders. Under exchangeability, each order counts equally. Conformal risk control (CRC) uses calibration losses to control expected test loss under this symmetry.</p>
+          <p>Under policy feedback, earlier observations can change the policy that generated the next one. Some orders are therefore more likely than others. We weight each whole order by its likelihood.</p>
+          <p><strong>For risk estimation, the last position matters.</strong> If sample C is last, its loss is the next-round loss. Adding the probabilities of all orders ending in C tells us exactly how much weight to give C’s loss.</p>
+          <a class="source-link zoom-figure" href="assets/poster-order-example.png" data-caption="Three samples, six orders, and their probabilities under policy feedback." aria-label="Enlarge the original six-order example from the poster">View the poster example <span aria-hidden="true">⤢</span></a>
         </div>
-        <ul class="legend" aria-label="Shared plot legend"><li><span class="hp">●</span> RCL-HP (high probability)</li><li><span class="exp">○</span> RCL-E (expectation)</li><li><span class="crc">■</span> O-CRC</li><li><span class="roll">▲</span> RollingRC</li><li><span class="cpc">◇</span> CPC (SafetyBench)</li><li><span class="target">┄</span> Target</li></ul>
+        <figure class="example-panel" aria-labelledby="orders-title">
+          <div class="example-top"><div><p class="panel-tag">Three samples · Final step <i>t</i> + 1 = 3</p><h3 id="orders-title">Six possible orders</h3></div>
+            <div class="modes" role="group" aria-label="Data-collection setting"><button type="button" data-mode="exchangeable" aria-pressed="false">Exchangeable</button><button type="button" data-mode="feedback" aria-pressed="true">Policy feedback</button></div>
+          </div>
+          <p id="mode-description" class="mode-description">The six whole-order probabilities below are illustrative for one candidate policy.</p>
+          <table class="order-table">
+            <thead><tr><th scope="col">Last sample</th><th scope="col">Orders and probabilities</th><th scope="col">Loss weight</th></tr></thead>
+            <tbody>
+              <tr data-row="C" class="selected"><th scope="row"><button class="sample c" type="button" data-sample="C" aria-label="Show how sample C is weighted" aria-pressed="true">C</button></th><td><span class="order">A → B → <b>C</b> <small>12%</small></span><span class="order">B → A → <b>C</b> <small>8%</small></span></td><td class="mass">20%</td></tr>
+              <tr data-row="B"><th scope="row"><button class="sample b" type="button" data-sample="B" aria-label="Show how sample B is weighted" aria-pressed="false">B</button></th><td><span class="order">A → C → <b>B</b> <small>24%</small></span><span class="order">C → A → <b>B</b> <small>6%</small></span></td><td class="mass">30%</td></tr>
+              <tr data-row="A"><th scope="row"><button class="sample a" type="button" data-sample="A" aria-label="Show how sample A is weighted" aria-pressed="false">A</button></th><td><span class="order">B → C → <b>A</b> <small>20%</small></span><span class="order">C → B → <b>A</b> <small>30%</small></span></td><td class="mass">50%</td></tr>
+            </tbody>
+          </table>
+          <p class="weight-detail" aria-live="polite"><strong id="sample-name">C’s loss weight</strong> <span id="selected-weight">12% + 8% = 20%</span></p>
+          <figcaption class="equation-box"><span>Estimated next-round risk</span><strong id="risk-formula"><var>0.20 L<sub>C</sub> + 0.30 L<sub>B</sub> + 0.50 L<sub>A</sub></var></strong></figcaption>
+        </figure>
       </div>
     </section>
+    <section id="method" class="method-section"><div class="wrap content">
+      <div class="chapter-intro"><div><p class="section-kicker">Method</p><h2>Choosing the next policy</h2></div><p>At each round, choose from a family of candidate policies. The aim is to keep the selected policy’s expected loss on the next round below the target <var>α</var>.</p></div>
+      <div class="method-pair">
+        <article><h3>Estimate risk with permutation weights</h3><p>For each candidate, multiply each logged loss by its probability of appearing last and add the contributions. The hypothetical next observation has an unknown loss, so its contribution uses the known upper bound <var>B</var>.</p></article>
+        <article><h3>Compute the weights with Sinkhorn</h3><p>Enumerating all orders is expensive. With the learned policies held fixed, score each sample’s action under each round’s policy. Sinkhorn rescales this matrix so each row and column sums to one, as every order uses each sample and each round once. Its last row approximates the next-round weights.</p></article>
+      </div>
+      <div class="guarantee-grid">
+        <article class="expectation"><h3>Risk control in expectation (RCL-E)</h3><p>Keep candidates with estimated risk at most <var>α</var>. With monotone risk and exact permutation weights, choosing the smallest feasible parameter (or the safe fallback) controls risk in expectation.</p></article>
+        <article class="high-prob"><h3>High-probability risk control (RCL-HP)</h3><p>Add one margin to every estimate. A Gaussian multiplier bootstrap reuses the same draw across candidates and takes the largest fluctuation in each draw. Under the paper’s assumptions, every policy whose upper bound is at most <var>α</var> meets the target simultaneously with asymptotic probability at least 1 − <var>δ</var>.</p></article>
+      </div>
+    </div></section>
+    <section id="results" class="results research-results" aria-labelledby="results-title">
+  <div class="wrap content">
+    <div class="section-head">
+      <h2 id="results-title">Experiments</h2>
+      <a class="source-link" href="https://arxiv.org/pdf/2611.13163">Figures 1 and 3 in the paper <span aria-hidden="true">↗</span></a>
+    </div>
+    <p class="experiments-intro">Each task has a risk curve and a second curve showing how often the selected policy met the limit across runs or calibration histories.</p>
+    <ul class="chart-key" aria-label="Legend for the two policy comparisons">
+      <li><i class="key-mark mark-hp" aria-hidden="true"></i>RCL-HP</li>
+      <li><i class="key-mark mark-e" aria-hidden="true"></i>RCL-E</li>
+      <li><i class="key-mark mark-crc" aria-hidden="true"></i>O-CRC</li>
+      <li><i class="key-mark mark-rc" aria-hidden="true"></i>RollingRC</li>
+      <li><i class="key-mark mark-cpc" aria-hidden="true"></i>CPC <span>(SafetyBench)</span></li>
+      <li><i class="key-mark mark-target" aria-hidden="true"></i>Target</li>
+    </ul>
+    <article class="experiment" aria-labelledby="breast-title">
+      <div class="experiment-copy">
+        <div class="experiment-heading"><h3 id="breast-title">Breast cancer diagnosis</h3><span>Figure 1</span></div>
+        <p>Across 16 rounds, RCL-HP met the 4% false-negative limit in <strong>more than 90% of runs</strong> on average (500 runs per round).</p>
+      </div>
+      <div class="chart-pair">
+        <figure><a class="zoom-figure" href="assets/breast-cancer-risk.png" aria-label="Enlarge the breast cancer false-negative rate plot"><img width="1680" height="533" loading="lazy" src="assets/breast-cancer-risk.png" alt="False-negative rate by round. The RCL-HP curve stays below the dashed 4% risk limit."></a></figure>
+        <figure><a class="zoom-figure" href="assets/breast-cancer-satisfaction.png" aria-label="Enlarge the breast cancer risk satisfaction plot"><img width="1500" height="505" loading="lazy" src="assets/breast-cancer-satisfaction.png" alt="Percentage of runs meeting the 4% limit over 16 rounds. RCL-HP stays near or above the 90% satisfaction target."></a></figure>
+      </div>
+    </article>
+    <article class="experiment" aria-labelledby="safety-title">
+      <div class="experiment-copy">
+        <div class="experiment-heading"><h3 id="safety-title">SafetyBench selective QA</h3><span>Figure 1</span></div>
+        <p>The model can answer or abstain. At each of 11 fixed checkpoints, <strong>at least 94.5%</strong> of the 200 calibration histories met the 10% limit on errors among answered questions with RCL-HP.</p>
+      </div>
+      <div class="chart-pair">
+        <figure><a class="zoom-figure" href="assets/safetybench-risk.png" aria-label="Enlarge the SafetyBench error rate plot"><img width="1680" height="533" loading="lazy" src="assets/safetybench-risk.png" alt="Error among answered SafetyBench questions by checkpoint. RCL-HP stays below the dashed 10% risk limit."></a></figure>
+        <figure><a class="zoom-figure" href="assets/safetybench-satisfaction.png" aria-label="Enlarge the SafetyBench risk satisfaction plot"><img width="1500" height="505" loading="lazy" src="assets/safetybench-satisfaction.png" alt="Percentage of histories meeting the 10% error limit at each checkpoint. RCL-HP remains above the 80% satisfaction target."></a></figure>
+      </div>
+    </article>
+    <article class="experiment" aria-labelledby="diagnostic-title">
+      <div class="experiment-copy">
+        <div class="experiment-heading"><h3 id="diagnostic-title">Estimator variance and bias</h3><span>Figures 3a–b</span></div>
+        <p>On the breast cancer task, the permutation-weighted estimator (RCL-E) had <strong>lower empirical variance and bias</strong> than the importance-weighted baseline (O-CRC) at every reported round.</p>
+      </div>
+      <ul class="chart-key diagnostic-key" aria-label="Legend for the estimator comparison">
+        <li><i class="key-mark mark-e" aria-hidden="true"></i>RCL-E</li>
+        <li><i class="key-mark mark-crc" aria-hidden="true"></i>O-CRC</li>
+      </ul>
+      <div class="chart-pair">
+        <figure><a class="zoom-figure" href="assets/estimator-variance.png" aria-label="Enlarge the estimator variance plot"><img width="1680" height="533" loading="lazy" src="assets/estimator-variance.png" alt="Estimator variance decreases in both methods across rounds 1 to 17. The purple RCL-E curve stays below orange O-CRC."></a></figure>
+        <figure><a class="zoom-figure" href="assets/estimator-bias.png" aria-label="Enlarge the estimator bias plot"><img width="1680" height="565" loading="lazy" src="assets/estimator-bias.png" alt="Estimator bias decreases across 16 rounds. At the last round RCL-E is about 0.014 and O-CRC about 0.031."></a></figure>
+      </div>
+    </article>
+  </div>
+</section>
   </main>
   <footer><div class="wrap foot"><span>Guo, Prinster, Saria, and Liu · NeurIPS 2026</span><a href="#title">Back to top ↑</a></div></footer>
+  <dialog id="figure-viewer" aria-labelledby="viewer-title">
+    <div class="viewer-tools"><h2 id="viewer-title">Figure</h2><a id="viewer-original" href="assets/feedback-covariate-shift.webp">Full size ↗</a><button type="button" id="viewer-close" aria-label="Close enlarged figure">Close ×</button></div>
+    <div class="viewer-stage"><img id="viewer-image" alt=""></div>
+  </dialog>
 </body>
 </html>
