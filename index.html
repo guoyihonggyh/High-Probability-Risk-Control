@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#002d72">
+  <title>High Probability Risk Control for Online Policy Learning | NeurIPS 2026</title>
+  <meta name="description" content="How can an online learner use its own history to choose a policy that meets a risk target? A NeurIPS 2026 paper by Guo, Prinster, Saria and Liu.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="method.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="wrap nav">
+      <img src="assets/jhu.png" class="school" alt="Johns Hopkins University">
+      <nav aria-label="Page"><a href="#method">Method</a><a href="#results">Results</a></nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="title">
+      <div class="wrap hero-grid">
+        <div class="intro">
+          <p class="conference">NeurIPS 2026</p>
+          <h1 id="title">High Probability Risk Control for Online Policy Learning</h1>
+          <p class="authors">Yihong Guo, Drew Prinster,<br class="authors-break"> Suchi Saria, and Anqi Liu</p>
+          <div class="links">
+            <a class="action primary" href="https://arxiv.org/abs/2611.13163">Read paper <span aria-hidden="true">↗</span></a>
+            <a class="action secondary" href="assets/poster.pdf">Poster PDF <span aria-hidden="true">↗</span></a>
+            <a class="code-link" href="https://github.com/guoyihonggyh/High-Probability-Risk-Control">Code <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <figure class="demo" aria-labelledby="demo-title">
+          <p class="fig-tag">Three samples · Six possible orders</p>
+          <h2 id="demo-title">Which sample comes last?</h2>
+          <fieldset class="choose">
+            <legend>Choose a sample</legend>
+            <div class="choices"><button type="button" data-sample="A" aria-pressed="false">A</button><button type="button" data-sample="B" aria-pressed="false">B</button><button type="button" data-sample="C" aria-pressed="true">C</button></div>
+          </fieldset>
+          <div class="orders" aria-live="polite" aria-atomic="true">
+            <div class="order-head"><span>Orders ending in <b id="picked">C</b></span><span>Probability</span></div>
+            <div class="order-row"><span class="sequence" id="order1"><i class="tile a">A</i><i class="tile b">B</i><i class="tile c last">C</i></span><b id="prob1">12%</b></div>
+            <div class="order-row"><span class="sequence" id="order2"><i class="tile b">B</i><i class="tile a">A</i><i class="tile c last">C</i></span><b id="prob2">8%</b></div>
+            <div class="order-total"><span>Weight on <b id="loss-label">C’s loss</b></span><strong id="total">20%</strong></div>
+          </div>
+          <figcaption>Illustrative probabilities for one candidate policy.</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section id="method" class="wrap content">
+      <div class="section-head"><h2>How the method works</h2></div>
+      <p class="lead">Past data shape the next policy. That policy, in turn, changes which data the learner collects. How can we use this feedback history to choose a policy that meets a risk target?</p>
+      <div class="method-grid">
+        <article><h3>Weight each loss by its chance of coming last</h3><p>Consider the history together with a hypothetical next sample. Each possible ordering has a likelihood under the data-collection process. Add up the probabilities of the orders where a given sample comes last. This is its weight because that sample supplies the next-round loss in exactly those orders.</p></article>
+        <article><h3>Approximate the weights with Sinkhorn</h3><p>Enumerating all orders becomes expensive as the history grows. Holding the learned policies fixed, we score each sample under each policy. Sinkhorn rescales this score matrix so that each round and each sample gets one unit of total weight. Its last row approximates the weights for the next round.</p></article>
+        <article><h3>Choose a policy with a shared safety margin</h3><p>A Gaussian multiplier bootstrap estimates how much any candidate’s risk could be underestimated. The same random sample weights are used across candidates in each draw. We add one margin to all estimates and select from policies whose upper confidence bound meets the target.</p></article>
+      </div>
+      <p class="guarantee"><strong>What the bound guarantees.</strong> Under the paper’s assumptions, with asymptotic probability at least 1 − δ, every policy in the resulting feasible set meets the next-round risk target.</p>
+    </section>
+    <section class="results" id="results">
+      <div class="wrap content">
+        <div class="section-head"><h2>Risk control in practice</h2><a class="source-link" href="https://arxiv.org/pdf/2611.13163">Figure 1 in the paper <span aria-hidden="true">↗</span></a></div>
+        <p class="results-intro">Each curve shows how often the selected policy met the risk limit. The dashed horizontal line marks the desired fraction of successful runs or histories.</p>
+        <div class="plots">
+          <figure><h3>Breast cancer diagnosis</h3><p>Across 16 rounds, an average of <strong>over 90%</strong> of RCL-HP runs met the 4% false-negative risk limit.</p><img width="1500" height="505" loading="lazy" src="assets/breast-cancer-satisfaction.png" alt="Fraction of 500 runs satisfying the risk constraint over 16 policy-learning rounds. The RCL-HP curve stays near or above the 90% target."></figure>
+          <figure><h3>SafetyBench question answering</h3><p>At every evaluated checkpoint, <strong>at least 94.5%</strong> of RCL-HP histories met the 10% error limit on answered questions.</p><img width="1500" height="505" loading="lazy" src="assets/safetybench-satisfaction.png" alt="Fraction of 200 calibration histories satisfying the risk constraint at 11 model checkpoints. RCL-HP remains above the 80% target throughout."></figure>
+        </div>
+        <ul class="legend" aria-label="Shared plot legend"><li><span class="hp">●</span> RCL-HP (high probability)</li><li><span class="exp">○</span> RCL-E (expectation)</li><li><span class="crc">■</span> O-CRC</li><li><span class="roll">▲</span> RollingRC</li><li><span class="cpc">◇</span> CPC (SafetyBench)</li><li><span class="target">┄</span> Target</li></ul>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap foot"><span>Guo, Prinster, Saria, and Liu · NeurIPS 2026</span><a href="#title">Back to top ↑</a></div></footer>
+</body>
+</html>
