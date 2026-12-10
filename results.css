@@ -73,9 +73,7 @@
 }
 .hero-tldr { margin-top:.8rem; max-width:43ch; color:#e4edf8; line-height:1.5 }
 .hero-tldr strong { margin-right:.3em; color:white }
-.risk-cards p,.appendix-plots p { color:var(--muted); line-height:1.48 }
-.numerical-checks summary { width:fit-content; cursor:pointer; color:var(--blue); font-weight:600 }
-.numerical-checks summary:hover { text-decoration:underline }
+.risk-cards p { color:var(--muted); line-height:1.48 }
 .method-flow { padding-block:clamp(31px,3.6vw,54px) clamp(22px,2.5vw,37px) }
 .method-flow h2 { font-size:clamp(32px,3.1vw,50px) }
 #method-overview { margin:18px 0 0 }
@@ -94,20 +92,12 @@
 .risk-cards h3 span { margin-left:.35em; font-size:.84em; font-weight:550; white-space:nowrap }
 .risk-cards p { margin-top:.3em; font-size:.91rem }
 #results { border-top:1px solid var(--rule) }
-.appendix-plots { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); margin-top:15px; gap:16px }
-.appendix-plots figure { padding:12px; border:1px solid var(--rule); border-radius:5px; display:flex; flex-direction:column; gap:7px }
-.appendix-plots figcaption { display:flex; justify-content:space-between; align-items:baseline; gap:10px; flex-wrap:wrap }
-.appendix-plots figcaption strong { font-size:.96rem }
-.appendix-plots figcaption a { font-size:.74rem; color:var(--muted) }
-.appendix-plots .zoom-figure { display:block; cursor:zoom-in; margin:auto 0 }
-.appendix-plots img { display:block; width:100%; height:auto; max-height:240px; object-fit:contain }
-.appendix-plots p,.numerical-checks { font-size:.87rem }
-.numerical-checks { margin:16px 0 0; padding-block:10px; border-block:1px solid var(--rule) }
-.numerical-checks ul { margin:8px 0 0; padding-left:20px; max-width:90ch }
-.numerical-checks li+li { margin-top:.35em }
+.trajectory-layout { display:grid; grid-template-columns:1fr 1fr; gap:12px 24px; align-items:start }
+.trajectory-layout .source-link { font-size:.83rem }
+.trajectory-layout .zoom-figure { display:block; padding:10px; border:1px solid var(--rule); border-radius:5px; background:white; cursor:zoom-in }
+.trajectory-layout img { display:block; width:100%; height:auto; max-height:315px; object-fit:contain }
 @media(max-width:720px) {
-  .risk-cards,.appendix-plots,.method-panels { grid-template-columns:1fr }
-  .appendix-plots img { max-height:none }
+  .risk-cards,.trajectory-layout,.method-panels { grid-template-columns:1fr }
   .risk-cards { gap:8px }
 }
 .hero-player { color:var(--ink); background:white; border-radius:7px; padding:clamp(8px,1vw,14px); overflow:hidden }
