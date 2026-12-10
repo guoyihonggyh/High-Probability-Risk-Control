@@ -82,8 +82,8 @@
   <div class="section-head"><h2 id="method-title">Our method</h2></div>
   <figure id="method-overview" aria-labelledby="method-title">
     <div class="method-panels">
-      <a id="example" class="zoom-figure" href="assets/method-example.webp?v=12" data-caption="1 · Feedback covariate shift and order probabilities" aria-label="Enlarge the unordered three-sample example">
-        <img data-method-panel src="assets/method-example.webp?v=12" width="1290" height="1080" alt="Pool observed A and B with hypothetical C and hide their order. Under feedback covariate shift, earlier observations change the policy that collects later data. Standard inverse propensity scoring (IPS) reweights each observation using its candidate-to-logging propensity ratio. To capture this sequential dependence, evaluate the likelihood of each whole order under the policy sequence ending in the candidate policy. Divide each likelihood by the sum across all six orders. Summing by last sample gives probabilities of 0.50 for A, 0.30 for B and 0.20 for C.">
+      <a id="example" class="zoom-figure" href="assets/method-example.webp?v=13" data-caption="1 · Feedback covariate shift and order probabilities" aria-label="Enlarge the unordered three-sample example">
+        <img data-method-panel src="assets/method-example.webp?v=13" width="1290" height="1080" alt="Pool observed A and B with hypothetical C and hide their order. Under feedback covariate shift, earlier observations change the policy that collects later data. Standard inverse propensity scoring (IPS) reweights each observation using its candidate-to-logging propensity ratio. To capture sequential dependence and account for feedback covariate shift, we evaluate the likelihood of each whole order under the policy sequence ending in the candidate policy. Divide each likelihood by the sum across all six orders. Summing by last sample gives probabilities of 0.50 for A, 0.30 for B and 0.20 for C.">
       </a>
       <a class="zoom-figure" href="assets/method-weights.webp?v=12" data-caption="2 · From the last sample to next-round risk" aria-label="Enlarge the weighted risk example">
         <img data-method-panel src="assets/method-weights.webp?v=12" width="1290" height="1080" alt="In each order, the final sample supplies the loss at step t + 1. Given the unordered bag, next-round risk is the average of these final losses weighted by the order probabilities. Group orders by their last sample: A and B have observed loss 0. C comes last in orders ABC and BAC, with total probability 0.12 + 0.08 = 0.20. Using the worst-case loss of 1 for hypothetical C gives Policy 1 a conservative risk estimate of 0.50 × 0 + 0.30 × 0 + 0.20 × 1 = 0.20.">
@@ -102,7 +102,7 @@
       </div>
       <a class="zoom-figure" href="assets/method-selection.webp?v=5" data-caption="4 · Select a policy" aria-label="Enlarge the policy selection panel"><img data-method-panel src="assets/method-selection.webp?v=5" width="1290" height="1080" alt="Each line connects an estimated risk to its upper bound by adding the same margin of 0.04. Policies 1 and 2 qualify because their upper bounds of 0.24 and 0.29 meet the risk limit of 0.30. Policy 3 exceeds the limit at 0.36."></a>
     </div>
-    <figcaption>Step 3 uses 1,000 simulated draws. The tail probability is α = 0.10 (δ in the paper). The policy risk limit is 0.30. <a href="assets/method-overview.webp?v=12">Full-size still diagram ↗</a></figcaption>
+    <figcaption>Step 3 uses 1,000 simulated draws. The tail probability is α = 0.10 (δ in the paper). The policy risk limit is 0.30. <a href="assets/method-overview.webp?v=13">Full-size still diagram ↗</a></figcaption>
   </figure>
 </section>
     <section id="results" class="results" aria-labelledby="results-title">
