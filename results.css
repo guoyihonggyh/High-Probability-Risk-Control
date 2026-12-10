@@ -109,6 +109,10 @@
   .appendix-plots img { max-height:none }
   .risk-cards { gap:8px }
 }
+.hero-player { color:var(--ink); background:white; border-radius:7px; padding:clamp(8px,1vw,14px); overflow:hidden }
+.hero-player video { display:block; width:100%; height:auto; aspect-ratio:1816/866; background:white }
+.hero-player video:not([controls]) { cursor:zoom-in }
+.hero-player .draw-controls { justify-content:flex-end; margin:4px 0 0 }
 .draw-panel video { display:block; width:100%; height:auto; aspect-ratio:43/36; background:white }
 .draw-controls { display:flex; align-items:center; gap:5px; justify-content:center; margin:3px 0 8px }
 .draw-controls[hidden] { display:none }

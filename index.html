@@ -8,8 +8,8 @@
   <meta name="description" content="A visual guide to permutation-weighted risk estimation and high-probability policy selection, with results from four tasks and the paper’s appendix experiments.">
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="style.css?v=5">
-  <link rel="stylesheet" href="results.css?v=5">
-  <script defer src="method.js?v=5"></script>
+  <link rel="stylesheet" href="results.css?v=6">
+  <script defer src="method.js?v=6"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -31,12 +31,17 @@
             <a class="code-link" href="https://github.com/guoyihonggyh/High-Probability-Risk-Control">Code <span aria-hidden="true">↗</span></a>
           </div>
         </div>
-        <figure class="hero-figure">
-          <a class="zoom-figure cartoon-link" href="assets/feedback-covariate-shift.webp" aria-label="Enlarge the policy feedback illustration">
-            <img src="assets/feedback-covariate-shift.webp" width="1816" height="866" alt="Logged history updates the policy. The selected policy changes the distribution of the next observation, which feeds back into history.">
-            <span class="enlarge-mark" aria-hidden="true">⤢</span>
-          </a>
-
+        <figure class="hero-figure hero-player" id="feedback" data-animation>
+          <video id="feedback-loop" width="1816" height="866" poster="assets/feedback-covariate-shift.webp" preload="metadata" controls muted playsinline loop aria-label="How policy feedback changes the next round of data" aria-describedby="feedback-description">
+            <source src="assets/feedback-loop.mp4" type="video/mp4">
+            <a href="assets/feedback-covariate-shift.webp">View the feedback loop illustration</a>
+          </video>
+          <span id="feedback-description" class="visually-hidden">Past observations update the policy. Select a policy that meets the next-round risk target. Its actions change the distribution of the next observation, which then becomes part of the history.</span>
+          <div class="draw-controls" hidden>
+            <button type="button" data-play aria-controls="feedback-loop">Play</button>
+            <button type="button" data-replay aria-controls="feedback-loop">Replay</button>
+            <a data-enlarge href="assets/feedback-loop.mp4" aria-label="Open full-size policy feedback animation">Full size ↗</a>
+          </div>
         </figure>
       </div>
     </section>
@@ -54,15 +59,15 @@
       <a class="zoom-figure" href="assets/method-weights.webp?v=5" data-caption="2 · Estimate weighted risk" aria-label="Enlarge the weighted risk example">
         <img data-method-panel src="assets/method-weights.webp?v=5" width="1290" height="1080" alt="For policy 1, the observed outcomes for A and B contribute zero. Assign the unseen C the maximum possible loss of 1. Its weight of 0.20 gives an estimated next-round risk of 0.20.">
       </a>
-      <div class="draw-panel">
+      <div class="draw-panel" data-animation>
         <video id="bootstrap-draws" data-method-panel width="860" height="720" poster="assets/method-bootstrap.webp?v=5" preload="metadata" controls muted playsinline loop aria-label="3 · From bootstrap draws to a shared risk margin" aria-describedby="draw-description">
           <source src="assets/method-bootstrap-draws.mp4?v=5" type="video/mp4">
           <a href="assets/method-bootstrap-draws.webp?v=5">View the animated bootstrap error distribution</a>
         </video>
         <span id="draw-description" class="visually-hidden">Each bar shows one policy’s signed bootstrap risk error under the same Gaussian draw. Bars to the right of zero represent underestimated risk. Keep the largest error from each draw. The animation shows three illustrative draws, then the distribution of 1,000 simulated maxima. Its 90th percentile gives a shared margin of 0.04.</span>
         <div class="draw-controls" hidden>
-          <button type="button" id="draw-toggle" aria-controls="bootstrap-draws">Play</button>
-          <button type="button" id="draw-replay" aria-controls="bootstrap-draws">Replay</button>
+          <button type="button" id="draw-toggle" data-play aria-controls="bootstrap-draws">Play</button>
+          <button type="button" id="draw-replay" data-replay aria-controls="bootstrap-draws">Replay</button>
           <a href="assets/method-bootstrap-draws.mp4?v=5" aria-label="Open full-size bootstrap animation">Full size ↗</a>
         </div>
       </div>

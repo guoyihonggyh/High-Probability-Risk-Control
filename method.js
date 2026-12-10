@@ -17,44 +17,55 @@ for (const button of filterButtons) {
   });
 }
 
-const drawVideo = document.getElementById("bootstrap-draws");
-const drawToggle = document.getElementById("draw-toggle");
-const drawReplay = document.getElementById("draw-replay");
 const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
-let wantsDrawPlayback = !motionPreference.matches;
-let drawsInView = false;
 
-function syncDrawPlayback() {
-  if (wantsDrawPlayback && drawsInView && !document.hidden) {
-    drawVideo.play().catch(() => {
-      if (drawVideo.paused) drawToggle.textContent = "Play";
-    });
-  } else {
-    drawVideo.pause();
+function enableAnimation(player) {
+  const video = player.querySelector("video");
+  const toggle = player.querySelector("[data-play]");
+  const replay = player.querySelector("[data-replay]");
+  let wantsPlayback = !motionPreference.matches;
+  let inView = false;
+
+  function syncPlayback() {
+    if (wantsPlayback && inView && !document.hidden) {
+      video.play().catch(() => {
+        if (video.paused) toggle.textContent = "Play";
+      });
+    } else {
+      video.pause();
+    }
   }
+
+  toggle.addEventListener("click", () => {
+    wantsPlayback = video.paused;
+    syncPlayback();
+  });
+  replay.addEventListener("click", () => {
+    video.currentTime = 0;
+    wantsPlayback = true;
+    syncPlayback();
+  });
+  video.addEventListener("play", () => { toggle.textContent = "Pause"; });
+  video.addEventListener("pause", () => { toggle.textContent = "Play"; });
+  motionPreference.addEventListener("change", () => {
+    wantsPlayback = !motionPreference.matches;
+    syncPlayback();
+  });
+  document.addEventListener("visibilitychange", syncPlayback);
+  new IntersectionObserver(([entry]) => {
+    inView = entry.isIntersecting;
+    syncPlayback();
+  }).observe(video);
+
+  const enlarge = player.querySelector("[data-enlarge]");
+  if (enlarge) video.addEventListener("click", () => enlarge.click());
+  video.controls = false;
+  toggle.parentElement.hidden = false;
 }
-drawToggle.addEventListener("click", () => {
-  wantsDrawPlayback = drawVideo.paused;
-  syncDrawPlayback();
-});
-drawReplay.addEventListener("click", () => {
-  drawVideo.currentTime = 0;
-  wantsDrawPlayback = true;
-  syncDrawPlayback();
-});
-drawVideo.addEventListener("play", () => { drawToggle.textContent = "Pause"; });
-drawVideo.addEventListener("pause", () => { drawToggle.textContent = "Play"; });
-motionPreference.addEventListener("change", () => {
-  wantsDrawPlayback = !motionPreference.matches;
-  syncDrawPlayback();
-});
-document.addEventListener("visibilitychange", syncDrawPlayback);
-new IntersectionObserver(entries => {
-  drawsInView = entries[0].isIntersecting;
-  syncDrawPlayback();
-}, { threshold: 0.4 }).observe(drawVideo);
-drawVideo.controls = false;
-drawToggle.parentElement.hidden = false;
+
+if ("IntersectionObserver" in window) {
+  document.querySelectorAll("[data-animation]").forEach(enableAnimation);
+}
 
 const viewer = document.getElementById("figure-viewer");
 if (typeof viewer.showModal === "function") {
