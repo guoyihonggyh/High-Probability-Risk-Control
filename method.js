@@ -21,27 +21,18 @@ function showOrders() {
     row.classList.toggle("selected", selected);
     const probabilities = orders[sample];
     row.querySelectorAll(".order small").forEach((label, index) => {
-      label.textContent = exchangeable ? "1/6" : probabilities[index] + "%";
+      label.textContent = exchangeable ? "⅙" : probabilities[index] + "%";
     });
     const mass = probabilities[0] + probabilities[1];
-    row.querySelector(".mass").textContent = exchangeable ? "1/3" : mass + "%";
+    row.querySelector(".mass").textContent = exchangeable ? "⅓" : mass + "%";
     row.style.setProperty("--bar", exchangeable ? (100 / 3) + "%" : mass + "%");
   }
   const [a,b] = orders[selectedSample];
   document.querySelector("#mode-description").textContent = exchangeable
-    ? "Each order has probability 1/6."
+    ? "All six orders are equally likely."
     : "Illustrative order probabilities for one candidate policy.";
-  document.querySelector("#sample-name").textContent = selectedSample + "’s loss weight";
-  document.querySelector("#selected-weight").textContent = exchangeable ? "1/6 + 1/6 = 1/3" : a + "% + " + b + "% = " + (a + b) + "%";
-  const coefficients = exchangeable ? ["⅓", "⅓", "⅓"] : ["0.20", "0.30", "0.50"];
-  const formula = document.createElement("var");
-  ["C", "B", "A"].forEach((sample, index) => {
-    formula.append((index ? " + " : "") + coefficients[index] + " L");
-    const sub = document.createElement("sub");
-    sub.textContent = sample;
-    formula.append(sub);
-  });
-  document.querySelector("#risk-formula").replaceChildren(formula);
+  document.querySelector("#sample-name").textContent = selectedSample + " comes last";
+  document.querySelector("#selected-weight").textContent = exchangeable ? "One third of the time" : (a + b) + "% of the time";
 }
 for (const button of sampleButtons) {
   button.addEventListener("click", () => { selectedSample = button.dataset.sample; showOrders(); });
@@ -69,6 +60,45 @@ for (const button of filterButtons) {
   });
 }
 
+const drawVideo = document.getElementById("bootstrap-draws");
+const drawToggle = document.getElementById("draw-toggle");
+const drawReplay = document.getElementById("draw-replay");
+const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+let wantsDrawPlayback = !motionPreference.matches;
+let drawsInView = false;
+
+function syncDrawPlayback() {
+  if (wantsDrawPlayback && drawsInView && !document.hidden) {
+    drawVideo.play().catch(() => {
+      if (drawVideo.paused) drawToggle.textContent = "Play";
+    });
+  } else {
+    drawVideo.pause();
+  }
+}
+drawToggle.addEventListener("click", () => {
+  wantsDrawPlayback = drawVideo.paused;
+  syncDrawPlayback();
+});
+drawReplay.addEventListener("click", () => {
+  drawVideo.currentTime = 0;
+  wantsDrawPlayback = true;
+  syncDrawPlayback();
+});
+drawVideo.addEventListener("play", () => { drawToggle.textContent = "Pause"; });
+drawVideo.addEventListener("pause", () => { drawToggle.textContent = "Play"; });
+motionPreference.addEventListener("change", () => {
+  wantsDrawPlayback = !motionPreference.matches;
+  syncDrawPlayback();
+});
+document.addEventListener("visibilitychange", syncDrawPlayback);
+new IntersectionObserver(entries => {
+  drawsInView = entries[0].isIntersecting;
+  syncDrawPlayback();
+}, { threshold: 0.4 }).observe(drawVideo);
+drawVideo.controls = false;
+drawToggle.parentElement.hidden = false;
+
 const viewer = document.getElementById("figure-viewer");
 if (typeof viewer.showModal === "function") {
   const image = document.getElementById("viewer-image");
@@ -80,12 +110,13 @@ if (typeof viewer.showModal === "function") {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
       opener = link;
+      const imageUrl = link.href;
       const description = link.querySelector("img")?.alt || link.dataset.caption;
       const title = link.dataset.caption || link.getAttribute("aria-label")?.replace(/^Enlarge (the )?/i, "") || "Figure";
       document.getElementById("viewer-title").textContent = title.charAt(0).toUpperCase() + title.slice(1);
-      image.src = link.href;
+      image.src = imageUrl;
       image.alt = description || title;
-      originalLink.href = link.href;
+      originalLink.href = imageUrl;
       viewer.showModal();
       closeButton.focus();
     });
