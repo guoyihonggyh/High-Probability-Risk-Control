@@ -8,7 +8,7 @@
   <meta name="description" content="A visual guide to permutation-weighted risk estimation and high-probability policy selection, with results from four tasks and the paper’s appendix experiments.">
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="style.css?v=5">
-  <link rel="stylesheet" href="results.css?v=6">
+  <link rel="stylesheet" href="results.css?v=7">
   <script defer src="method.js?v=6"></script>
 </head>
 <body>
@@ -24,7 +24,7 @@
           <p class="conference">NeurIPS 2026</p>
           <h1 id="title">High Probability Risk Control for Online Policy Learning</h1>
           <p class="authors">Yihong Guo, Drew Prinster, Suchi Saria, and Anqi Liu</p>
-          <p class="hero-findings">We tested risk control in diagnosis, investing, and two question-answering tasks. In SafetyBench, at least <strong>94.5%</strong> of histories met the error limit at every checkpoint.</p>
+          <p class="hero-tldr"><strong>TL;DR</strong> When policies change what data we collect, we weight possible sample orders by their likelihood to estimate next-round risk and select a policy that meets the target with high probability.</p>
           <div class="links">
             <a class="action primary" href="https://arxiv.org/abs/2611.13163">Read paper <span aria-hidden="true">↗</span></a>
             <a class="action secondary" href="assets/poster.pdf">Poster PDF <span aria-hidden="true">↗</span></a>
@@ -48,13 +48,13 @@
 <section id="method" class="wrap content method-flow" aria-labelledby="method-title">
   <div class="section-head"><h2 id="method-title">Our method</h2></div>
   <div class="risk-cards">
-    <article><h3>RCL-E <span>Risk control in expectation</span></h3><p>Choose the smallest setting whose estimated risk meets the target. With monotone risk and exact weights, this controls next-round risk on average.</p></article>
-    <article><h3>RCL-HP <span>High-probability risk control</span></h3><p>Choose any policy whose upper bound meets the target. Under the paper’s assumptions, all retained policies meet the target together at the chosen confidence level in the large-sample limit.</p></article>
+    <article><h3>Risk control in expectation <span>RCL-E</span></h3><p>At a given round, the selected policy’s next-round risk must be at or below the target on average over possible histories and next contexts.</p></article>
+    <article><h3>High-probability risk control <span>RCL-HP</span></h3><p>At a given round, the chance that even one retained policy exceeds the next-round risk target is at most the allowed failure probability δ in the large-sample limit.</p></article>
   </div>
   <figure id="method-overview" aria-labelledby="method-title">
     <div class="method-panels">
-      <a id="example" class="zoom-figure" href="assets/method-example.webp" data-caption="1 · The permutation idea" aria-label="Enlarge the six-order example">
-        <img data-method-panel src="assets/method-example.webp" width="1290" height="1080" alt="Keep A, B and C fixed. Under policy feedback the six possible orders have different probabilities. Add the probabilities of orders ending in the same sample. A comes last with probability 0.50, B with 0.30 and C with 0.20.">
+      <a id="example" class="zoom-figure" href="assets/method-example.webp?v=7" data-caption="1 · Three samples with their order hidden" aria-label="Enlarge the unordered three-sample example">
+        <img data-method-panel src="assets/method-example.webp?v=7" width="1290" height="1080" alt="Pool observed samples A and B with hypothetical C and hide their order. Under the policy sequence, how likely is each order, and what risk should we expect at step t + 1? Divide each order’s likelihood by the sum of the likelihoods of all six orders. Adding probabilities by last sample gives A a weight of 0.50, B a weight of 0.30 and C a weight of 0.20. The next panel uses these weights to estimate risk.">
       </a>
       <a class="zoom-figure" href="assets/method-weights.webp?v=5" data-caption="2 · Estimate weighted risk" aria-label="Enlarge the weighted risk example">
         <img data-method-panel src="assets/method-weights.webp?v=5" width="1290" height="1080" alt="For policy 1, the observed outcomes for A and B contribute zero. Assign the unseen C the maximum possible loss of 1. Its weight of 0.20 gives an estimated next-round risk of 0.20.">
@@ -73,7 +73,7 @@
       </div>
       <a class="zoom-figure" href="assets/method-selection.webp?v=5" data-caption="4 · Select a policy" aria-label="Enlarge the policy selection panel"><img data-method-panel src="assets/method-selection.webp?v=5" width="1290" height="1080" alt="Each line connects an estimated risk to its upper bound by adding the same margin of 0.04. Policies 1 and 2 qualify because their upper bounds of 0.24 and 0.29 meet the risk limit of 0.30. Policy 3 exceeds the limit at 0.36."></a>
     </div>
-    <figcaption>Step 3 uses 1,000 simulated draws. The tail probability is α = 0.10 (δ in the paper). The policy risk limit is 0.30. <a href="assets/method-overview.webp?v=5">Full-size still diagram ↗</a></figcaption>
+    <figcaption>Step 3 uses 1,000 simulated draws. The tail probability is α = 0.10 (δ in the paper). The policy risk limit is 0.30. <a href="assets/method-overview.webp?v=7">Full-size still diagram ↗</a></figcaption>
   </figure>
 </section>
     <section id="results" class="results" aria-labelledby="results-title">

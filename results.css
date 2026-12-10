@@ -71,7 +71,8 @@
   .method-summary { order:2; margin:0 }
   .example-section .example-layout { gap:12px }
 }
-.hero-findings { margin-top:.8rem; max-width:43ch; color:#e4edf8; line-height:1.5 }
+.hero-tldr { margin-top:.8rem; max-width:43ch; color:#e4edf8; line-height:1.5 }
+.hero-tldr strong { margin-right:.3em; color:white }
 .risk-cards p,.appendix-plots p { color:var(--muted); line-height:1.48 }
 .numerical-checks summary { width:fit-content; cursor:pointer; color:var(--blue); font-weight:600 }
 .numerical-checks summary:hover { text-decoration:underline }
@@ -90,7 +91,7 @@
 .risk-cards article:nth-child(2) { background:#ecf5f1; border-color:#00695c }
 .risk-cards h3 { font-size:.98rem; color:#51418e }
 .risk-cards article:nth-child(2) h3 { color:#006459 }
-.risk-cards h3 span { margin-left:.35em; font-weight:550 }
+.risk-cards h3 span { margin-left:.35em; font-size:.84em; font-weight:550; white-space:nowrap }
 .risk-cards p { margin-top:.3em; font-size:.91rem }
 #results { border-top:1px solid var(--rule) }
 .appendix-plots { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); margin-top:15px; gap:16px }
