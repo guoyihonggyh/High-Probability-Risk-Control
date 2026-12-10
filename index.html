@@ -7,15 +7,15 @@
   <title>High Probability Risk Control for Online Policy Learning | NeurIPS 2026</title>
   <meta name="description" content="A visual guide to permutation-weighted risk estimation and high-probability policy selection, with results from four tasks and the paper’s appendix experiments.">
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="style.css?v=4">
-  <link rel="stylesheet" href="results.css?v=4">
-  <script defer src="method.js?v=4"></script>
+  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="results.css?v=5">
+  <script defer src="method.js?v=5"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header><div class="wrap nav">
     <img src="assets/jhu.png" class="school" alt="Johns Hopkins University" width="665" height="207">
-    <nav aria-label="Page sections"><a href="#background">Background</a><a href="#method">Method</a><a href="#results">Experiments</a></nav>
+    <nav aria-label="Page sections"><a href="#method">Method</a><a href="#results">Experiments</a></nav>
   </div></header>
   <main id="main">
     <section class="hero" aria-labelledby="title">
@@ -40,54 +40,35 @@
         </figure>
       </div>
     </section>
-<section id="background" class="crc-band" aria-labelledby="crc-title"><div class="wrap crc-layout">
-  <div><p class="section-kicker">Background</p><h2 id="crc-title">Weighted conformal risk control</h2></div>
-  <div><p>If a patient profile is twice as common at deployment as in calibration, its losses get double weight before normalization. Weighted CRC allows the maximum loss for the unseen patient, then chooses the least restrictive setting that meets the risk target.</p>
-  <details class="crc-conditions"><summary>When does this control expected loss?</summary><p>The deployment mix may change, while outcomes given the context follow the same distribution. The guarantee uses known weights and bounded, monotone losses.</p></details>
-  <a class="source-link" href="https://arxiv.org/pdf/2208.02814#page=10">Weighted CRC · Angelopoulos et al.</a></div>
-</div></section>
 <section id="method" class="wrap content method-flow" aria-labelledby="method-title">
-  <div class="section-head"><div><p class="section-kicker">Our method</p><h2 id="method-title">From sample order to policy choice</h2></div></div>
-  <p class="method-intro">Under policy feedback, an observation’s weight is its chance of coming last. Holding the learned policies fixed, we use Sinkhorn to approximate those chances and weight the losses.</p>
+  <div class="section-head"><h2 id="method-title">Our method</h2></div>
   <div class="risk-cards">
     <article><h3>RCL-E <span>Risk control in expectation</span></h3><p>Choose the smallest setting whose estimated risk meets the target. With monotone risk and exact weights, this controls next-round risk on average.</p></article>
     <article><h3>RCL-HP <span>High-probability risk control</span></h3><p>Choose any policy whose upper bound meets the target. Under the paper’s assumptions, all retained policies meet the target together at the chosen confidence level in the large-sample limit.</p></article>
   </div>
-  <details id="example" class="explore-orders"><summary>Explore the six orders in the diagram</summary>
-            <figure class="example-panel" aria-labelledby="orders-title">
-          <div class="example-top"><div><p class="panel-tag">Three samples · Round three</p><h3 id="orders-title">Six possible orders</h3></div>
-            <div class="modes" role="group" aria-label="Data-collection setting"><button type="button" data-mode="exchangeable" aria-pressed="false">Exchangeable</button><button type="button" data-mode="feedback" aria-pressed="true">Policy feedback</button></div>
-          </div>
-          <p id="mode-description" class="mode-description">Illustrative order probabilities for one candidate policy.</p>
-          <table class="order-table">
-            <thead><tr><th scope="col">Last sample</th><th scope="col">Orders and probabilities</th><th scope="col">Loss weight</th></tr></thead>
-            <tbody>
-              <tr data-row="C" class="selected"><th scope="row"><button class="sample c" type="button" data-sample="C" aria-label="Show how sample C is weighted" aria-pressed="true">C</button></th><td><span class="order">A → B → <b>C</b> <small>12%</small></span><span class="order">B → A → <b>C</b> <small>8%</small></span></td><td class="mass">20%</td></tr>
-              <tr data-row="B"><th scope="row"><button class="sample b" type="button" data-sample="B" aria-label="Show how sample B is weighted" aria-pressed="false">B</button></th><td><span class="order">A → C → <b>B</b> <small>24%</small></span><span class="order">C → A → <b>B</b> <small>6%</small></span></td><td class="mass">30%</td></tr>
-              <tr data-row="A"><th scope="row"><button class="sample a" type="button" data-sample="A" aria-label="Show how sample A is weighted" aria-pressed="false">A</button></th><td><span class="order">B → C → <b>A</b> <small>20%</small></span><span class="order">C → B → <b>A</b> <small>30%</small></span></td><td class="mass">50%</td></tr>
-            </tbody>
-          </table>
-          <figcaption class="weight-detail" aria-live="polite"><strong id="sample-name">C comes last</strong> <span id="selected-weight">20% of the time</span></figcaption>
-        </figure>
-  </details>
   <figure id="method-overview" aria-labelledby="method-title">
     <div class="method-panels">
-      <a class="zoom-figure" href="assets/method-weights.webp" data-caption="Weight the losses" aria-label="Enlarge the permutation weights panel"><img data-method-panel src="assets/method-weights.webp" width="1290" height="1080" alt="Policy 1 weights A, B and C by their chances of coming last: 50%, 30% and 20%. Only hypothetical sample C has a nonzero loss here; estimated risk is 20%."></a>
+      <a id="example" class="zoom-figure" href="assets/method-example.webp" data-caption="1 · The permutation idea" aria-label="Enlarge the six-order example">
+        <img data-method-panel src="assets/method-example.webp" width="1290" height="1080" alt="Keep A, B and C fixed. Under policy feedback the six possible orders have different probabilities. Add the probabilities of orders ending in the same sample. A comes last with probability 0.50, B with 0.30 and C with 0.20.">
+      </a>
+      <a class="zoom-figure" href="assets/method-weights.webp?v=5" data-caption="2 · Estimate weighted risk" aria-label="Enlarge the weighted risk example">
+        <img data-method-panel src="assets/method-weights.webp?v=5" width="1290" height="1080" alt="For policy 1, the observed outcomes for A and B contribute zero. Assign the unseen C the maximum possible loss of 1. Its weight of 0.20 gives an estimated next-round risk of 0.20.">
+      </a>
       <div class="draw-panel">
-        <video id="bootstrap-draws" data-method-panel width="860" height="720" poster="assets/method-bootstrap.webp" preload="metadata" controls muted playsinline loop aria-label="Three animated Gaussian bootstrap draws" aria-describedby="draw-description">
-          <source src="assets/method-bootstrap-draws.mp4" type="video/mp4">
-          <a href="assets/method-bootstrap-draws.webp">Watch the three bootstrap draws</a>
+        <video id="bootstrap-draws" data-method-panel width="860" height="720" poster="assets/method-bootstrap.webp?v=5" preload="metadata" controls muted playsinline loop aria-label="3 · From bootstrap draws to a shared risk margin" aria-describedby="draw-description">
+          <source src="assets/method-bootstrap-draws.mp4?v=5" type="video/mp4">
+          <a href="assets/method-bootstrap-draws.webp?v=5">View the animated bootstrap error distribution</a>
         </video>
-        <span id="draw-description" class="visually-hidden">In each draw, use one common set of sample weights for all policies. Highlight the largest fluctuation. Repeat across many draws to estimate one shared margin.</span>
+        <span id="draw-description" class="visually-hidden">Each bar shows one policy’s signed bootstrap risk error under the same Gaussian draw. Bars to the right of zero represent underestimated risk. Keep the largest error from each draw. The animation shows three illustrative draws, then the distribution of 1,000 simulated maxima. Its 90th percentile gives a shared margin of 0.04.</span>
         <div class="draw-controls" hidden>
           <button type="button" id="draw-toggle" aria-controls="bootstrap-draws">Play</button>
           <button type="button" id="draw-replay" aria-controls="bootstrap-draws">Replay</button>
-          <a href="assets/method-bootstrap-draws.mp4" aria-label="Open full-size bootstrap animation">Full size ↗</a>
+          <a href="assets/method-bootstrap-draws.mp4?v=5" aria-label="Open full-size bootstrap animation">Full size ↗</a>
         </div>
       </div>
-      <a class="zoom-figure" href="assets/method-selection.webp" data-caption="Select a policy" aria-label="Enlarge the policy selection panel"><img data-method-panel src="assets/method-selection.webp" width="1290" height="1080" alt="Adding the same four percentage points gives upper bounds of 24%, 29% and 36%. Choose either of the first two policies at a 30% target. Use the safe fallback if none qualifies."></a>
+      <a class="zoom-figure" href="assets/method-selection.webp?v=5" data-caption="4 · Select a policy" aria-label="Enlarge the policy selection panel"><img data-method-panel src="assets/method-selection.webp?v=5" width="1290" height="1080" alt="Each line connects an estimated risk to its upper bound by adding the same margin of 0.04. Policies 1 and 2 qualify because their upper bounds of 0.24 and 0.29 meet the risk limit of 0.30. Policy 3 exceeds the limit at 0.36."></a>
     </div>
-    <figcaption>Illustrative probabilities for one round. <a href="assets/method-overview.webp">Full-size still diagram ↗</a></figcaption>
+    <figcaption>Step 3 uses 1,000 simulated draws. The tail probability is α = 0.10 (δ in the paper). The policy risk limit is 0.30. <a href="assets/method-overview.webp?v=5">Full-size still diagram ↗</a></figcaption>
   </figure>
 </section>
     <section id="results" class="results" aria-labelledby="results-title">
@@ -105,28 +86,28 @@
       <div id="study-gallery">
         <article class="study" id="study-breast" data-study="breast">
           <header class="study-head"><h3>Breast cancer diagnosis</h3><span>500 runs · Fig. 1</span></header>
-          <p class="takeaway"><strong>&gt;90%</strong> of RCL-HP runs met the 4% false-negative limit on average across 16 rounds.</p>
+          <p class="takeaway"><strong>&gt;90%</strong> of RCL-HP runs met the 0.04 false-negative limit on average across 16 rounds.</p>
           <ul class="chart-key" aria-label="Plot legend"><li><i aria-hidden="true" class="key-mark mark-hp"></i>RCL-HP</li><li><i aria-hidden="true" class="key-mark mark-e"></i>RCL-E</li><li><i aria-hidden="true" class="key-mark mark-crc"></i>O-CRC</li><li><i aria-hidden="true" class="key-mark mark-rc"></i>RollingRC</li><li><i aria-hidden="true" class="key-mark mark-target"></i>Target</li></ul>
           <div class="study-plots">
-            <figure><a class="zoom-figure" href="assets/breast-cancer-risk.png" data-caption="Breast cancer diagnosis · False-negative rate" aria-label="Enlarge Breast cancer diagnosis plot: False-negative rate"><img width="1680" height="533" src="assets/breast-cancer-risk.png" alt="RCL-HP stays below the 4% false-negative risk limit."></a></figure>
-            <figure><a class="zoom-figure" href="assets/breast-cancer-satisfaction.png" data-caption="Breast cancer diagnosis · Runs meeting the risk limit" aria-label="Enlarge Breast cancer diagnosis plot: Runs meeting the risk limit"><img width="1500" height="505" src="assets/breast-cancer-satisfaction.png" alt="The fraction of RCL-HP runs meeting the 4% limit averages over 90%."></a></figure>
+            <figure><a class="zoom-figure" href="assets/breast-cancer-risk.png?v=5" data-caption="Breast cancer diagnosis · False-negative rate" aria-label="Enlarge Breast cancer diagnosis plot: False-negative rate"><img width="1680" height="533" src="assets/breast-cancer-risk.png?v=5" alt="RCL-HP stays below the 0.04 false-negative risk limit."></a></figure>
+            <figure><a class="zoom-figure" href="assets/breast-cancer-satisfaction.png?v=5" data-caption="Breast cancer diagnosis · Runs meeting the risk limit" aria-label="Enlarge Breast cancer diagnosis plot: Runs meeting the risk limit"><img width="1500" height="505" src="assets/breast-cancer-satisfaction.png?v=5" alt="The fraction of RCL-HP runs meeting the 0.04 limit averages over 90%."></a></figure>
           </div>
         </article>
         <article class="study" id="study-safety" data-study="safety">
           <header class="study-head"><h3>SafetyBench selective QA</h3><span>200 histories · 11 fixed checkpoints · Fig. 1</span></header>
-          <p class="takeaway"><strong>At least 94.5%</strong> of RCL-HP histories met the 10% answer-error limit at every checkpoint.</p>
+          <p class="takeaway"><strong>At least 94.5%</strong> of RCL-HP histories met the 0.10 answer-error limit at every checkpoint.</p>
           <ul class="chart-key" aria-label="Plot legend"><li><i aria-hidden="true" class="key-mark mark-hp"></i>RCL-HP</li><li><i aria-hidden="true" class="key-mark mark-e"></i>RCL-E</li><li><i aria-hidden="true" class="key-mark mark-crc"></i>O-CRC</li><li><i aria-hidden="true" class="key-mark mark-rc"></i>RollingRC</li><li><i aria-hidden="true" class="key-mark mark-cpc"></i>CPC</li><li><i aria-hidden="true" class="key-mark mark-target"></i>Target</li></ul>
           <div class="study-plots">
-            <figure><a class="zoom-figure" href="assets/safetybench-risk.png" data-caption="SafetyBench selective QA · Error among answered questions" aria-label="Enlarge SafetyBench selective QA plot: Error among answered questions"><img width="1680" height="533" loading="lazy" src="assets/safetybench-risk.png" alt="Error among answered questions stays below 10% for RCL-HP."></a></figure>
-            <figure><a class="zoom-figure" href="assets/safetybench-satisfaction.png" data-caption="SafetyBench selective QA · Histories meeting the risk limit" aria-label="Enlarge SafetyBench selective QA plot: Histories meeting the risk limit"><img width="1500" height="505" loading="lazy" src="assets/safetybench-satisfaction.png" alt="At each fixed checkpoint at least 94.5% of calibration histories meet the risk limit for RCL-HP."></a></figure>
+            <figure><a class="zoom-figure" href="assets/safetybench-risk.png?v=5" data-caption="SafetyBench selective QA · Error among answered questions" aria-label="Enlarge SafetyBench selective QA plot: Error among answered questions"><img width="1680" height="533" loading="lazy" src="assets/safetybench-risk.png?v=5" alt="Error among answered questions stays below 0.10 for RCL-HP."></a></figure>
+            <figure><a class="zoom-figure" href="assets/safetybench-satisfaction.png?v=5" data-caption="SafetyBench selective QA · Histories meeting the risk limit" aria-label="Enlarge SafetyBench selective QA plot: Histories meeting the risk limit"><img width="1500" height="505" loading="lazy" src="assets/safetybench-satisfaction.png?v=5" alt="At each fixed checkpoint at least 94.5% of calibration histories meet the risk limit for RCL-HP."></a></figure>
           </div>
         </article>
         <article class="study" id="study-stock" data-study="stock">
           <header class="study-head"><h3>Stock investment</h3><span>500 runs · Fig. 1</span></header>
-          <p class="takeaway">RCL-HP selected the worst-performing asset about <strong>7%</strong> of the time across 12 rounds (10% limit).</p>
+          <p class="takeaway">Across 12 rounds, the probability that RCL-HP chose the worst-performing asset stayed near <strong>0.07</strong>, below the 0.10 risk limit.</p>
 
           <div class="study-plots">
-            <figure><figcaption>Probability of choosing the worst asset</figcaption><a class="zoom-figure" href="assets/stock-risk.png" data-caption="Stock investment · Probability of choosing the worst asset" aria-label="Enlarge Stock investment plot: Probability of choosing the worst asset"><img width="1563" height="1043" loading="lazy" src="assets/stock-risk.png" alt="RCL-HP stays near 7% in all 12 rounds, below the 10% risk limit."></a></figure>
+            <figure><figcaption>Probability of choosing the worst asset</figcaption><a class="zoom-figure" href="assets/stock-risk.png" data-caption="Stock investment · Probability of choosing the worst asset" aria-label="Enlarge Stock investment plot: Probability of choosing the worst asset"><img width="1563" height="1043" loading="lazy" src="assets/stock-risk.png" alt="RCL-HP stays near 0.07 in all 12 rounds, below the 0.10 risk limit."></a></figure>
             <figure><figcaption>Runs meeting the risk limit</figcaption><a class="zoom-figure" href="assets/stock-satisfaction.png" data-caption="Stock investment · Runs meeting the risk limit" aria-label="Enlarge Stock investment plot: Runs meeting the risk limit"><img width="1530" height="1041" loading="lazy" src="assets/stock-satisfaction.png" alt="Stock investment risk satisfaction over 12 rounds, with a 90% target."></a></figure>
           </div>
         </article>
@@ -156,13 +137,13 @@
     <figure><figcaption><strong>SafetyBench training trajectory</strong><a href="https://arxiv.org/pdf/2611.13163v1#page=40">Fig. 4</a></figcaption><a class="zoom-figure" href="assets/appendix-checkpoints.webp" data-caption="SafetyBench training trajectory · Figure 4" aria-label="Enlarge safetybench training trajectory"><img width="1600" height="1088" loading="lazy" src="assets/appendix-checkpoints.webp" alt="SafetyBench validation accuracy across the fixed policy sequence."></a><p>Validation accuracy rose from roughly 74% to 84% over 11 fixed checkpoints.</p></figure>
     <figure><figcaption><strong>Reward under risk control</strong><a href="https://arxiv.org/pdf/2611.13163v1#page=43">Fig. 5</a></figcaption><a class="zoom-figure" href="assets/appendix-reward.webp" data-caption="Reward under risk control · Figure 5" aria-label="Enlarge reward under risk control"><img width="2000" height="555" loading="lazy" src="assets/appendix-reward.webp" alt="Reward across breast cancer diagnosis, stock investment and SafetyBench."></a><p>Stock reward was similar to the baselines. Tighter risk control cost reward on breast cancer and SafetyBench.</p></figure>
     <figure><figcaption><strong>Sensitivity to the confidence level</strong><a href="https://arxiv.org/pdf/2611.13163v1#page=44">Fig. 6</a></figcaption><a class="zoom-figure" href="assets/appendix-confidence.webp" data-caption="Sensitivity to the confidence level · Figure 6" aria-label="Enlarge sensitivity to the confidence level"><img width="2000" height="544" loading="lazy" src="assets/appendix-confidence.webp" alt="Effect of changing the requested confidence level on empirical risk satisfaction."></a><p>RCL-HP responded to the requested confidence level. LTT and UCB-RC often stayed near 100% satisfaction.</p></figure>
-    <figure><figcaption><strong>Calibration history under shift</strong><a href="https://arxiv.org/pdf/2611.13163v1#page=44">Fig. 7</a></figcaption><a class="zoom-figure" href="assets/appendix-warmup.webp" data-caption="Calibration history under shift · Figure 7" aria-label="Enlarge calibration history under shift"><img width="2000" height="804" loading="lazy" src="assets/appendix-warmup.webp" alt="SafetyBench error and satisfaction with 512, 1,024 and 4,096 warmup observations."></a><p>RCL-HP met the target at all three warmup sizes. LTT fell short in later rounds with the largest warmup.</p></figure>
+    <figure><figcaption><strong>Calibration history under shift</strong><a href="https://arxiv.org/pdf/2611.13163v1#page=44">Fig. 7</a></figcaption><a class="zoom-figure" href="assets/appendix-warmup.webp?v=5" data-caption="Calibration history under shift · Figure 7" aria-label="Enlarge calibration history under shift"><img width="2000" height="804" loading="lazy" src="assets/appendix-warmup.webp?v=5" alt="SafetyBench error and satisfaction with 512, 1,024 and 4,096 warmup observations."></a><p>RCL-HP met the target at all three warmup sizes. LTT fell short in later rounds with the largest warmup.</p></figure>
     <figure><figcaption><strong>Upper-bound coverage</strong><a href="https://arxiv.org/pdf/2611.13163v1#page=45">Fig. 8</a></figcaption><a class="zoom-figure" href="assets/appendix-coverage.webp" data-caption="Upper-bound coverage · Figure 8" aria-label="Enlarge upper-bound coverage"><img width="2000" height="610" loading="lazy" src="assets/appendix-coverage.webp" alt="Empirical coverage of the upper bounds at different requested confidence levels."></a><p>Bootstrap coverage tracked the requested confidence level. The comparison UCB stayed near 100%.</p></figure>
     <figure><figcaption><strong>Bootstrap variance</strong><a href="https://arxiv.org/pdf/2611.13163v1#page=47">Fig. 9</a></figcaption><a class="zoom-figure" href="assets/appendix-variance.webp" data-caption="Bootstrap variance · Figure 9" aria-label="Enlarge bootstrap variance"><img width="2000" height="1179" loading="lazy" src="assets/appendix-variance.webp" alt="Bootstrap-to-empirical variance ratio across calibration sample sizes."></a><p>The bootstrap variance approached the empirical variance as calibration size increased.</p></figure>
     <figure><figcaption><strong>Large-sample diagnostics</strong><a href="https://arxiv.org/pdf/2611.13163v1#page=50">Fig. 10</a></figcaption><a class="zoom-figure" href="assets/appendix-diagnostics.webp" data-caption="Large-sample diagnostics · Figure 10" aria-label="Enlarge large-sample diagnostics"><img width="2000" height="500" loading="lazy" src="assets/appendix-diagnostics.webp" alt="Three diagnostics from 2,500 simulated histories with fixed contexts and three frozen policies."></a><p>The linearization error, covariance discrepancy and score error all shrank as the simulated histories grew.</p></figure>
   </div>
   <details class="numerical-checks"><summary>Exact-weight comparisons and a variance assumption · Tables 3–5</summary>
-    <ul><li>With the policy sequence frozen, Sinkhorn and exact weights yielded false-negative rates within 0.18–0.20 percentage points of each other. <a href="https://arxiv.org/pdf/2611.13163v1#page=45">Table 3</a></li>
+    <ul><li>With the policy sequence frozen, Sinkhorn and exact weights differed in false-negative rate by 0.0018–0.0020. <a href="https://arxiv.org/pdf/2611.13163v1#page=45">Table 3</a></li>
     <li>In a separate small experiment that retrained policies for each order, total variation between adaptive exact and Sinkhorn weights was 0.00132. <a href="https://arxiv.org/pdf/2611.13163v1#page=45">Table 4</a></li>
     <li>The breast cancer experiment satisfied the log-range condition used in the variance analysis in 97.2% of the reported cases. <a href="https://arxiv.org/pdf/2611.13163v1#page=47">Table 5</a></li></ul>
   </details>
