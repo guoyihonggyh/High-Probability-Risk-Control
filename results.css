@@ -85,12 +85,17 @@
 .method-panels img { display:block; width:100%; height:auto }
 #method-overview>figcaption { color:var(--muted); margin-top:8px; font-size:.8rem; display:flex; justify-content:space-between; gap:5px 14px; flex-wrap:wrap }
 .risk-cards { display:grid; grid-template-columns:1fr 1fr; gap:10px 18px; margin-top:14px }
-.risk-cards article { background:#f3f0f8; padding:12px 15px; border-left:3px solid #654f9b }
+.risk-cards article { min-width:0; display:flex; flex-direction:column; background:#f3f0f8; padding:12px 15px; border-left:3px solid #654f9b }
 .risk-cards article:nth-child(2) { background:#ecf5f1; border-color:#00695c }
 .risk-cards h3 { font-size:.98rem; color:#51418e }
 .risk-cards article:nth-child(2) h3 { color:#006459 }
 .risk-cards h3 span { margin-left:.35em; font-size:.84em; font-weight:550; white-space:nowrap }
 .risk-cards p { margin-top:.3em; font-size:.91rem }
+.risk-equation { margin-top:auto; padding-top:12px; container-type:inline-size; color:#473779 }
+.risk-cards article:nth-child(2) .risk-equation { color:#005c51 }
+.equation-scope { display:block; border-top:1px solid currentColor; padding-top:8px; font-size:.76rem }
+.risk-equation math { margin:8px 0 1px; font-size:clamp(14px,5.5cqi,21px) }
+.risk-equation mtext { font-family:var(--sans); font-size:.88em }
 #results { border-top:1px solid var(--rule) }
 .trajectory-layout { display:grid; grid-template-columns:1fr 1fr; gap:12px 24px; align-items:start }
 .trajectory-layout .source-link { font-size:.83rem }

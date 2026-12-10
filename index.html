@@ -8,7 +8,7 @@
   <meta name="description" content="A visual guide to permutation-weighted risk estimation and high-probability policy selection, with experiments in breast cancer diagnosis, stock investment, SafetyBench and medical question answering.">
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="style.css?v=5">
-  <link rel="stylesheet" href="results.css?v=8">
+  <link rel="stylesheet" href="results.css?v=9">
   <script defer src="method.js?v=6"></script>
 </head>
 <body>
@@ -48,8 +48,34 @@
 <section id="method" class="wrap content method-flow" aria-labelledby="method-title">
   <div class="section-head"><h2 id="method-title">Our method</h2></div>
   <div class="risk-cards">
-    <article><h3>Risk control in expectation <span>RCL-E</span></h3><p>At a given round, the selected policy’s next-round risk must be at or below the target on average over possible histories and next contexts.</p></article>
-    <article><h3>High-probability risk control <span>RCL-HP</span></h3><p>At a given round, the chance that even one retained policy exceeds the next-round risk target is at most the allowed failure probability δ in the large-sample limit.</p></article>
+    <article>
+      <h3>Risk control in expectation <span>RCL-E</span></h3>
+      <p>At a given round, the selected policy’s next-round risk must be at or below the target on average over possible histories and next contexts.</p>
+      <div class="risk-equation">
+        <span class="equation-scope">Average over histories and next contexts</span>
+        <math display="block" aria-label="The expected next-round risk of the selected policy is at most the risk target.">
+          <mrow>
+            <mi>𝔼</mi><mo stretchy="true">[</mo>
+            <mtable rowspacing="0.05em"><mtr><mtd><mtext>selected policy’s</mtext></mtd></mtr><mtr><mtd><mtext>next-round risk</mtext></mtd></mtr></mtable>
+            <mo stretchy="true">]</mo><mo>≤</mo><mtext>risk target</mtext>
+          </mrow>
+        </math>
+      </div>
+    </article>
+    <article>
+      <h3>High-probability risk control <span>RCL-HP</span></h3>
+      <p>At a given round, the chance that even one retained policy exceeds the next-round risk target is at most the allowed failure probability δ in the large-sample limit.</p>
+      <div class="risk-equation">
+        <span class="equation-scope">In the large-sample limit</span>
+        <math display="block" aria-label="Asymptotically, the probability that at least one retained policy’s next-round risk exceeds the risk target is at most delta.">
+          <mrow>
+            <mi mathvariant="normal">Pr</mi><mo stretchy="true">(</mo>
+            <mtable rowspacing="0.05em"><mtr><mtd><mtext>at least one retained policy’s</mtext></mtd></mtr><mtr><mtd><mrow><mtext>next-round risk</mtext><mspace width="0.24em"></mspace><mo lspace="0" rspace="0">&gt;</mo><mspace width="0.24em"></mspace><mtext>risk target</mtext></mrow></mtd></mtr></mtable>
+            <mo stretchy="true">)</mo><mo>≤</mo><mi>δ</mi>
+          </mrow>
+        </math>
+      </div>
+    </article>
   </div>
   <figure id="method-overview" aria-labelledby="method-title">
     <div class="method-panels">
