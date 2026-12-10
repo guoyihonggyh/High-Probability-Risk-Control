@@ -97,12 +97,8 @@
 .risk-equation math { margin:8px 0 1px; font-size:clamp(14px,5.5cqi,21px) }
 .risk-equation mtext { font-family:var(--sans); font-size:.88em }
 #results { border-top:1px solid var(--rule) }
-.trajectory-layout { display:grid; grid-template-columns:1fr 1fr; gap:12px 24px; align-items:start }
-.trajectory-layout .source-link { font-size:.83rem }
-.trajectory-layout .zoom-figure { display:block; padding:10px; border:1px solid var(--rule); border-radius:5px; background:white; cursor:zoom-in }
-.trajectory-layout img { display:block; width:100%; height:auto; max-height:315px; object-fit:contain }
 @media(max-width:720px) {
-  .risk-cards,.trajectory-layout,.method-panels { grid-template-columns:1fr }
+  .risk-cards,.method-panels { grid-template-columns:1fr }
   .risk-cards { gap:8px }
 }
 .hero-player { color:var(--ink); background:white; border-radius:7px; padding:clamp(8px,1vw,14px); overflow:hidden }
