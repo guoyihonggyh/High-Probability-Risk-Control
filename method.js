@@ -67,6 +67,124 @@ if ("IntersectionObserver" in window) {
   document.querySelectorAll("[data-animation]").forEach(enableAnimation);
 }
 
+function enableBootstrapWalkthrough(panel) {
+  const video = panel.querySelector("video");
+  const previous = panel.querySelector("#draw-prev");
+  const next = panel.querySelector("#draw-next");
+  const status = panel.querySelector("#draw-status");
+  const toggle = panel.querySelector("#draw-toggle");
+  const enlarge = panel.querySelector("#draw-enlarge");
+  // Stop inside each completed frame's hold, before the next scene begins.
+  const steps = [
+    {label: "Ready", start: 0, stop: 0},
+    {label: "Draw 1", start: 0, stop: 1.75},
+    {label: "Draw 2", start: 2.5, stop: 4.25},
+    {label: "All three draws", start: 5, stop: 6.75},
+    {label: "Error distribution", start: 7.5, stop: 9.45},
+    {label: "Shared margin", start: 9.9, stop: 10.35}
+  ];
+  const last = steps.length - 1;
+  let index = 0;
+  let mode = "paused";
+  let revision = 0;
+
+  function updateControls() {
+    const label = index + " / " + last + " · " + steps[index].label;
+    if (status.textContent !== label) status.textContent = label;
+    previous.disabled = index === 0;
+    next.disabled = index === last;
+    toggle.textContent = mode === "all" ? "Pause" : "Play all";
+  }
+
+  function showStep(target, animate) {
+    const request = ++revision;
+    index = target;
+    mode = animate ? "step" : "paused";
+    video.pause();
+    updateControls();
+    function seekToStep() {
+      if (revision !== request) return;
+      video.currentTime = animate ? steps[target].start : steps[target].stop;
+      if (animate) {
+        video.play().catch(() => {
+          if (revision === request) showStep(target, false);
+        });
+      }
+    }
+    if (video.readyState >= HTMLMediaElement.HAVE_METADATA) seekToStep();
+    else video.addEventListener("loadedmetadata", seekToStep, {once: true});
+  }
+
+  function playAll(restart) {
+    const request = ++revision;
+    mode = "all";
+    if (restart) {
+      video.currentTime = 0;
+      index = 0;
+    }
+    updateControls();
+    video.play().catch(() => {
+      if (revision === request) showStep(index, false);
+    });
+  }
+
+  function pausePlayback() {
+    if (mode === "step") {
+      showStep(index, false);
+    } else if (mode === "all") {
+      revision++;
+      mode = "paused";
+      video.pause();
+      updateControls();
+    }
+  }
+
+  previous.addEventListener("click", () => showStep(index - 1, false));
+  next.addEventListener("click", () => showStep(index + 1, !motionPreference.matches));
+  toggle.addEventListener("click", () => {
+    if (mode === "all") pausePlayback();
+    else playAll(index === last);
+  });
+  panel.querySelector("#draw-replay").addEventListener("click", () => playAll(true));
+  video.addEventListener("timeupdate", () => {
+    if (video.seeking) return;
+    if (mode === "step" && video.currentTime >= steps[index].stop) {
+      showStep(index, false);
+    } else if (mode === "all") {
+      index = steps.findLastIndex(step => video.currentTime >= step.start);
+      updateControls();
+    }
+  });
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) pausePlayback();
+  });
+  motionPreference.addEventListener("change", () => {
+    if (motionPreference.matches) pausePlayback();
+  });
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) pausePlayback();
+    }).observe(panel);
+  }
+  if (panel.requestFullscreen && document.fullscreenEnabled) {
+    enlarge.addEventListener("click", event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      if (document.fullscreenElement === panel) document.exitFullscreen();
+      else panel.requestFullscreen().catch(() => { window.location.href = enlarge.href; });
+    });
+    document.addEventListener("fullscreenchange", () => {
+      const open = document.fullscreenElement === panel;
+      enlarge.textContent = open ? "Exit full size" : "Full size ↗";
+      enlarge.setAttribute("aria-label", open ? "Exit full-size animation" : "Open full-size bootstrap animation");
+    });
+  }
+  video.controls = false;
+  panel.querySelector(".walkthrough-controls").hidden = false;
+}
+
+enableBootstrapWalkthrough(document.getElementById("bootstrap-walkthrough"));
+
 const viewer = document.getElementById("figure-viewer");
 if (typeof viewer.showModal === "function") {
   const image = document.getElementById("viewer-image");

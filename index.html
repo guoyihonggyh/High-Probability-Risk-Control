@@ -8,8 +8,8 @@
   <meta name="description" content="A visual guide to permutation-weighted risk estimation and high-probability policy selection, with experiments in breast cancer diagnosis, stock investment, SafetyBench and medical question answering.">
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="style.css?v=5">
-  <link rel="stylesheet" href="results.css?v=11">
-  <script defer src="method.js?v=6"></script>
+  <link rel="stylesheet" href="results.css?v=14">
+  <script defer src="method.js?v=14"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -88,16 +88,23 @@
       <a class="zoom-figure" href="assets/method-weights.webp?v=12" data-caption="2 · From the last sample to next-round risk" aria-label="Enlarge the weighted risk example">
         <img data-method-panel src="assets/method-weights.webp?v=12" width="1290" height="1080" alt="In each order, the final sample supplies the loss at step t + 1. Given the unordered bag, next-round risk is the average of these final losses weighted by the order probabilities. Group orders by their last sample: A and B have observed loss 0. C comes last in orders ABC and BAC, with total probability 0.12 + 0.08 = 0.20. Using the worst-case loss of 1 for hypothetical C gives Policy 1 a conservative risk estimate of 0.50 × 0 + 0.30 × 0 + 0.20 × 1 = 0.20.">
       </a>
-      <div class="draw-panel" data-animation>
-        <video id="bootstrap-draws" data-method-panel width="860" height="720" poster="assets/method-bootstrap.webp?v=5" preload="metadata" controls muted playsinline loop aria-label="3 · From bootstrap draws to a shared risk margin" aria-describedby="draw-description">
+      <div class="draw-panel" id="bootstrap-walkthrough">
+        <video id="bootstrap-draws" data-method-panel width="860" height="720" poster="assets/method-bootstrap-intro.webp" preload="metadata" controls muted playsinline loop aria-label="3 · From bootstrap draws to a shared risk margin" aria-describedby="draw-description">
           <source src="assets/method-bootstrap-draws.mp4?v=5" type="video/mp4">
           <a href="assets/method-bootstrap-draws.webp?v=5">View the animated bootstrap error distribution</a>
         </video>
         <span id="draw-description" class="visually-hidden">Each bar shows one policy’s signed bootstrap risk error under the same Gaussian draw. Bars to the right of zero represent underestimated risk. Keep the largest error from each draw. The animation shows three illustrative draws, then the distribution of 1,000 simulated maxima. Its 90th percentile gives a shared margin of 0.04.</span>
-        <div class="draw-controls" hidden>
-          <button type="button" id="draw-toggle" data-play aria-controls="bootstrap-draws">Play</button>
-          <button type="button" id="draw-replay" data-replay aria-controls="bootstrap-draws">Replay</button>
-          <a href="assets/method-bootstrap-draws.mp4?v=5" aria-label="Open full-size bootstrap animation">Full size ↗</a>
+        <div class="walkthrough-controls" hidden>
+          <div class="step-nav" role="group" aria-label="Step through the bootstrap animation">
+            <button type="button" id="draw-prev" aria-controls="bootstrap-draws" disabled>← Previous</button>
+            <span id="draw-status" role="status" aria-atomic="true">0 / 5 · Ready</span>
+            <button type="button" id="draw-next" aria-controls="bootstrap-draws">Next step →</button>
+          </div>
+          <div class="draw-controls">
+            <button type="button" id="draw-toggle" aria-controls="bootstrap-draws">Play all</button>
+            <button type="button" id="draw-replay" aria-controls="bootstrap-draws">Replay</button>
+            <a id="draw-enlarge" href="assets/method-bootstrap-draws.mp4?v=5" aria-label="Open full-size bootstrap animation">Full size ↗</a>
+          </div>
         </div>
       </div>
       <a class="zoom-figure" href="assets/method-selection.webp?v=5" data-caption="4 · Select a policy" aria-label="Enlarge the policy selection panel"><img data-method-panel src="assets/method-selection.webp?v=5" width="1290" height="1080" alt="Each line connects an estimated risk to its upper bound by adding the same margin of 0.04. Policies 1 and 2 qualify because their upper bounds of 0.24 and 0.29 meet the risk limit of 0.30. Policy 3 exceeds the limit at 0.36."></a>
